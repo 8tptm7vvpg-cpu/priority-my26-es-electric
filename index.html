@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the all-new 2026 Lexus ES all-electric luxury sedan and conceptual dealer customization possibilities.">
+  <title>2026 Lexus ES All-Electric | Concept Landing Page</title>
+</head>
+<body>
+
+  <!-- ============================================================
+       2026 LEXUS ES ALL-ELECTRIC SINGLE-PAGE LANDING EXPERIENCE
+       All page-specific CSS and JavaScript are intentionally kept
+       inside the BODY, making this block easy to paste into a CMS.
+       Replace placeholder links, phone numbers and dealership text.
+       ============================================================ -->
+
+  <style>
+    /* ---------- Design tokens / Lexus-inspired monochrome palette ---------- */
+    :root {
+      --black: #050505;
+      --black-soft: #0d0d0d;
+      --graphite: #171717;
+      --gray-900: #242424;
+      --gray-700: #505050;
+      --gray-500: #8d8d8d;
+      --gray-300: #cfcfcf;
+      --gray-100: #f2f2f2;
+      --white: #ffffff;
+      --line: rgba(255,255,255,.18);
+      --page-pad: clamp(22px, 5vw, 78px);
+      --max: 1540px;
+      --ease: cubic-bezier(.2,.75,.2,1);
+    }
+
+    /* ---------- Reset and global typography ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--black); }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--black);
+      color: var(--white);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body.is-loading { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; }
+    a { color: inherit; }
+    ::selection { background: var(--white); color: var(--black); }
+
+    /* ---------- Accessibility helpers ---------- */
+    .skip-link {
+      position: fixed; left: 12px; top: -60px; z-index: 10000;
+      padding: 12px 18px; background: white; color: black;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ---------- Shared layout and content styles ---------- */
+    .wrap { width: min(100%, var(--max)); margin: 0 auto; padding-inline: var(--page-pad); }
+    .section { position: relative; padding-block: clamp(88px, 12vw, 180px); }
+    .eyebrow {
+      margin: 0 0 18px;
+      font-size: 11px; line-height: 1.2; font-weight: 700;
+      letter-spacing: .28em; text-transform: uppercase;
+    }
+    .display {
+      margin: 0;
+      font-size: clamp(48px, 8vw, 132px);
+      line-height: .89;
+      font-weight: 300;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+    .display strong { font-weight: 700; }
+    .headline {
+      margin: 0;
+      font-size: clamp(38px, 5.4vw, 84px);
+      line-height: .96;
+      letter-spacing: -.045em;
+      font-weight: 300;
+      text-transform: uppercase;
+    }
+    .copy {
+      max-width: 670px; margin: 28px 0 0;
+      color: rgba(255,255,255,.72);
+      font-size: clamp(17px, 1.45vw, 23px); line-height: 1.55;
+      font-weight: 300;
+    }
+    .button {
+      min-height: 54px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 12px; padding: 0 24px; border: 1px solid currentColor;
+      background: transparent; color: inherit; text-decoration: none;
+      font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      cursor: pointer; transition: background .35s var(--ease), color .35s var(--ease), transform .35s var(--ease);
+    }
+    .button:hover { background: var(--white); color: var(--black); transform: translateY(-2px); }
+    .button--light { background: var(--white); color: var(--black); border-color: var(--white); }
+    .button--light:hover { background: transparent; color: var(--white); }
+    .button-arrow { transition: transform .35s var(--ease); }
+    .button:hover .button-arrow { transform: translateX(5px); }
+
+    /* ---------- Cinematic intro screen ---------- */
+    .intro {
+      position: fixed; inset: 0; z-index: 9999;
+      display: grid; place-items: center;
+      background: var(--black);
+      transition: opacity .85s ease, visibility .85s ease;
+    }
+    .intro.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro__line { width: min(66vw, 820px); height: 1px; background: rgba(255,255,255,.15); overflow: hidden; }
+    .intro__line::after {
+      content: ""; display: block; width: 100%; height: 100%;
+      background: var(--white); transform: translateX(-101%);
+      animation: introSweep 1.65s .15s var(--ease) forwards;
+    }
+    .intro__word {
+      margin: 22px 0; text-align: center;
+      font-size: clamp(34px, 7vw, 92px); font-weight: 300;
+      letter-spacing: .16em; text-indent: .16em;
+      opacity: 0; transform: translateY(16px);
+      animation: introWord .8s .5s var(--ease) forwards;
+    }
+    .intro__sub {
+      text-align: center; font-size: 10px; letter-spacing: .36em; text-transform: uppercase;
+      color: rgba(255,255,255,.52); opacity: 0;
+      animation: introWord .7s .9s var(--ease) forwards;
+    }
+    @keyframes introSweep { to { transform: translateX(0); } }
+    @keyframes introWord { to { opacity: 1; transform: translateY(0); } }
+
+    /* ---------- Floating navigation ---------- */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 74px; display: flex; align-items: center;
+      background: linear-gradient(to bottom, rgba(0,0,0,.74), transparent);
+      transition: background .35s ease, backdrop-filter .35s ease, height .35s ease;
+    }
+    .nav.is-scrolled { height: 64px; background: rgba(5,5,5,.84); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,.1); }
+    .nav__inner { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .nav__brand { font-size: 18px; font-weight: 700; letter-spacing: .22em; text-decoration: none; }
+    .nav__links { display: flex; align-items: center; gap: clamp(18px, 3vw, 42px); }
+    .nav__links a {
+      position: relative; font-size: 10px; font-weight: 700; letter-spacing: .18em;
+      text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,.78);
+    }
+    .nav__links a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 1px;
+      background: white; transform: scaleX(0); transform-origin: right;
+      transition: transform .35s var(--ease);
+    }
+    .nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    @media (max-width: 760px) { .nav__links a:not(.nav__cta) { display: none; } }
+
+    /* ---------- Hero with depth, image drift and animated typography ---------- */
+    .hero {
+      min-height: 100svh; position: relative; display: flex; align-items: flex-end;
+      overflow: hidden; isolation: isolate; background: #050505;
+    }
+    .hero__media {
+      position: absolute; inset: -6%; z-index: -3;
+      background-image: url('lexus-es-concept.jpeg');
+      background-size: cover; background-position: center 44%;
+      transform: scale(1.08); will-change: transform;
+    }
+    .hero__media::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(to top, rgba(0,0,0,.96) 0%, rgba(0,0,0,.42) 42%, rgba(0,0,0,.12) 72%),
+        linear-gradient(to right, rgba(0,0,0,.60), transparent 58%);
+    }
+    .hero__grid {
+      position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: .2;
+      background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 9vw 9vw;
+      mask-image: linear-gradient(to bottom, transparent 10%, black 68%, transparent);
+    }
+    .hero__content { width: 100%; padding-top: 150px; padding-bottom: clamp(54px, 8vw, 110px); }
+    .hero__title span { display: block; overflow: hidden; }
+    .hero__title i { display: block; font-style: normal; transform: translateY(110%); animation: heroRise 1.2s 2s var(--ease) forwards; }
+    .hero__title span:nth-child(2) i { animation-delay: 2.12s; }
+    .hero__kicker { opacity: 0; animation: fadeUp .8s 2.35s var(--ease) forwards; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; opacity: 0; animation: fadeUp .8s 2.5s var(--ease) forwards; }
+    .hero__scroll {
+      position: absolute; right: var(--page-pad); bottom: 45px; display: flex; align-items: center; gap: 12px;
+      font-size: 9px; letter-spacing: .22em; text-transform: uppercase; writing-mode: vertical-rl;
+    }
+    .hero__scroll::after { content: ""; width: 1px; height: 66px; background: linear-gradient(white, transparent); animation: scrollPulse 1.8s infinite; }
+    @keyframes heroRise { to { transform: translateY(0); } }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes scrollPulse { 50% { transform: scaleY(.4); transform-origin: top; opacity: .35; } }
+
+    /* ---------- Moving monochrome feature marquee ---------- */
+    .marquee { overflow: hidden; border-block: 1px solid rgba(255,255,255,.14); background: var(--black-soft); }
+    .marquee__track { display: flex; width: max-content; animation: marquee 24s linear infinite; }
+    .marquee__item {
+      display: flex; align-items: center; gap: 34px; padding: 24px 34px;
+      font-size: clamp(18px, 2vw, 30px); font-weight: 300; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+    }
+    .marquee__dot { width: 7px; height: 7px; border: 1px solid white; transform: rotate(45deg); }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- Introductory editorial section ---------- */
+    .manifesto { background: var(--white); color: var(--black); }
+    .manifesto__grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: clamp(44px, 9vw, 150px); align-items: end; }
+    .manifesto .copy { color: rgba(0,0,0,.64); }
+    .manifesto__number { font-size: clamp(90px, 18vw, 270px); line-height: .7; font-weight: 200; letter-spacing: -.09em; text-align: right; }
+    .manifesto__number span { display: block; margin-top: 28px; font-size: 10px; line-height: 1.3; letter-spacing: .24em; text-transform: uppercase; }
+    @media (max-width: 850px) { .manifesto__grid { grid-template-columns: 1fr; } .manifesto__number { text-align: left; } }
+
+    /* ---------- Horizontal performance / specification cards ---------- */
+    .specs { background: var(--black); overflow: hidden; }
+    .specs__header { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 70px; }
+    .specs__rail { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); }
+    .spec {
+      min-height: 300px; padding: clamp(28px, 4vw, 54px); border-right: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: background .45s var(--ease), color .45s var(--ease), transform .45s var(--ease);
+    }
+    .spec:last-child { border-right: 0; }
+    .spec:hover { background: var(--white); color: var(--black); transform: translateY(-8px); }
+    .spec__label { font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; opacity: .6; }
+    .spec__value { font-size: clamp(44px, 5vw, 78px); line-height: .9; font-weight: 200; letter-spacing: -.05em; }
+    .spec__value small { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+    .spec__note { margin: 14px 0 0; max-width: 250px; font-size: 12px; line-height: 1.55; opacity: .56; }
+    @media (max-width: 960px) { .specs__rail { grid-template-columns: repeat(2,1fr); } .spec:nth-child(2) { border-right: 0; } .spec:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+    @media (max-width: 580px) { .specs__rail { grid-template-columns: 1fr; } .spec { border-right: 0; border-bottom: 1px solid var(--line); } }
+
+    /* ---------- Full-bleed design image with parallax crop ---------- */
+    .design-stage { min-height: 88svh; position: relative; overflow: hidden; display: grid; place-items: center; }
+    .design-stage__image {
+      position: absolute; inset: -12%;
+      background: url('lexus-es-concept.jpeg') center 19% / cover no-repeat;
+      filter: grayscale(100%); transform: scale(1.08); will-change: transform;
+    }
+    .design-stage__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.08) 60%, rgba(0,0,0,.45)); }
+    .design-stage__content { position: relative; z-index: 2; width: 100%; }
+    .design-stage__copy { max-width: 720px; }
+
+    /* ---------- Interactive dealership customization concept studio ---------- */
+    .studio { background: var(--gray-100); color: var(--black); }
+    .studio__header { max-width: 980px; margin-bottom: 56px; }
+    .studio .copy { color: rgba(0,0,0,.65); }
+    .concept-notice {
+      display: flex; gap: 16px; align-items: flex-start; margin-top: 28px; padding: 18px 20px;
+      border: 1px solid rgba(0,0,0,.18); background: rgba(255,255,255,.55);
+      font-size: 12px; line-height: 1.55;
+    }
+    .concept-notice strong { display: block; margin-bottom: 3px; letter-spacing: .12em; text-transform: uppercase; }
+    .concept-notice__icon { width: 24px; height: 24px; flex: 0 0 24px; border: 1px solid black; border-radius: 50%; display: grid; place-items: center; font-weight: 700; }
+    .studio__grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(330px,.72fr); gap: 24px; }
+    .viewer { position: relative; min-height: 620px; overflow: hidden; background: #d7d7d7; }
+    .viewer__image {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%;
+      transition: filter .65s var(--ease), transform .65s var(--ease), opacity .4s ease;
+    }
+    .viewer__shade { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0; transition: opacity .55s ease, background .55s ease; }
+    .viewer__accent { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(120deg, transparent 47%, rgba(0,0,0,.30) 48%, transparent 57%); opacity: .45; transition: opacity .5s ease; }
+    .viewer__hud { position: absolute; inset: 0; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+    .viewer__badge { align-self: flex-start; padding: 9px 12px; background: rgba(0,0,0,.76); color: white; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; backdrop-filter: blur(8px); }
+    .viewer__name { align-self: flex-end; padding: 15px 18px; background: rgba(255,255,255,.82); backdrop-filter: blur(12px); text-align: right; }
+    .viewer__name small { display: block; margin-bottom: 5px; font-size: 8px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .viewer__name strong { font-size: 18px; font-weight: 500; letter-spacing: -.02em; }
+    .studio__controls { background: var(--white); border: 1px solid rgba(0,0,0,.13); }
+    .control-group { padding: 26px; border-bottom: 1px solid rgba(0,0,0,.12); }
+    .control-group:last-child { border-bottom: 0; }
+    .control-title { margin: 0 0 16px; font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .swatches { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; }
+    .swatch {
+      min-height: 48px; border: 1px solid rgba(0,0,0,.18); background: transparent; cursor: pointer;
+      display: grid; place-items: center; position: relative; transition: border-color .25s ease, transform .25s ease;
+    }
+    .swatch:hover { transform: translateY(-2px); border-color: black; }
+    .swatch.is-active { border: 2px solid black; }
+    .swatch span { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); }
+    .option-list { display: grid; gap: 8px; }
+    .option {
+      width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid rgba(0,0,0,.15); background: transparent;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+      font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      transition: background .3s ease, color .3s ease;
+    }
+    .option:hover, .option.is-active { background: black; color: white; }
+    .option::after { content: "+"; font-size: 16px; font-weight: 300; }
+    .option.is-active::after { content: "✓"; }
+    .studio__summary { font-size: 13px; line-height: 1.65; color: rgba(0,0,0,.64); }
+    .studio__summary strong { color: black; }
+    @media (max-width: 1050px) { .studio__grid { grid-template-columns: 1fr; } .viewer { min-height: 58vw; } }
+    @media (max-width: 640px) { .viewer { min-height: 430px; } .viewer__image { object-position: 56% 42%; } }
+
+    /* ---------- Technology / charging story cards ---------- */
+    .tech { background: var(--black-soft); }
+    .tech__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); margin-top: 60px; }
+    .tech-card { min-height: 420px; padding: clamp(28px, 4vw, 50px); background: var(--black-soft); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
+    .tech-card::before { content: ""; position: absolute; inset: auto -30% -58% -30%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; transition: transform .8s var(--ease); }
+    .tech-card:hover::before { transform: scale(.72); }
+    .tech-card__number { font-size: 10px; letter-spacing: .2em; opacity: .4; }
+    .tech-card h3 { margin: 0 0 16px; font-size: clamp(28px, 3vw, 44px); line-height: 1; font-weight: 300; text-transform: uppercase; }
+    .tech-card p { max-width: 350px; margin: 0; color: rgba(255,255,255,.58); line-height: 1.6; font-size: 14px; }
+    @media (max-width: 850px) { .tech__grid { grid-template-columns: 1fr; } .tech-card { min-height: 310px; } }
+
+    /* ---------- Lead-generation call to action ---------- */
+    .cta { background: var(--white); color: var(--black); text-align: center; overflow: hidden; }
+    .cta::before {
+      content: "ES"; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+      font-size: min(47vw, 700px); font-weight: 700; letter-spacing: -.12em; color: rgba(0,0,0,.035); pointer-events: none;
+    }
+    .cta__inner { position: relative; z-index: 2; max-width: 1050px; margin: 0 auto; }
+    .cta .copy { margin-inline: auto; color: rgba(0,0,0,.62); }
+    .cta__actions { margin-top: 35px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .cta .button { color: black; }
+    .cta .button:hover { background: black; color: white; }
+
+    /* ---------- Footer and legal copy ---------- */
+    .footer { padding: 42px var(--page-pad); background: var(--black); color: rgba(255,255,255,.5); border-top: 1px solid rgba(255,255,255,.12); }
+    .footer__inner { width: min(100%, var(--max)); margin: 0 auto; display: flex; justify-content: space-between; gap: 30px; align-items: flex-start; }
+    .footer__brand { color: white; font-weight: 700; letter-spacing: .2em; }
+    .footer__legal { max-width: 850px; font-size: 10px; line-height: 1.65; text-align: right; }
+    @media (max-width: 700px) { .footer__inner { flex-direction: column; } .footer__legal { text-align: left; } }
+
+    /* ---------- Scroll reveal utility ---------- */
+    .reveal { opacity: 0; transform: translateY(44px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  </style>
+
+  <!-- Accessibility: keyboard users can jump directly to the main content. -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Cinematic preloader / opening brand moment. -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div>
+      <div class="intro__line"></div>
+      <div class="intro__word">LEXUS ES</div>
+      <div class="intro__sub">The all-electric standard of amazing</div>
+    </div>
+  </div>
+
+  <!-- Sticky page navigation. Replace the dealership name as needed. -->
+  <header class="nav" id="nav">
+    <div class="nav__inner wrap">
+      <a class="nav__brand" href="#top" aria-label="Lexus ES home">LEXUS</a>
+      <nav class="nav__links" aria-label="Primary navigation">
+        <a href="#performance">Performance</a>
+        <a href="#studio">Concept Studio</a>
+        <a href="#technology">Technology</a>
+        <a class="nav__cta" href="#contact">Contact Design Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO: Main campaign statement and primary conversion buttons. -->
+    <section class="hero" id="top">
+      <div class="hero__media" id="heroMedia" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__content wrap">
+        <p class="eyebrow hero__kicker">The all-new 2026 Lexus ES 350e + ES 500e</p>
+        <h1 class="display hero__title">
+          <span><i>Electric,</i></span>
+          <span><i><strong>Elevated.</strong></i></span>
+        </h1>
+        <div class="hero__actions">
+          <a class="button button--light" href="#studio">Explore Concept Studio <span class="button-arrow">→</span></a>
+          <a class="button" href="#contact">Request Information <span class="button-arrow">→</span></a>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true">Scroll</div>
+    </section>
+
+    <!-- MARQUEE: Repeating high-level product story for visual motion. -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__item">307-mile EPA-estimated range <span class="marquee__dot"></span></div>
+        <div class="marquee__item">Available DIRECT4 AWD <span class="marquee__dot"></span></div>
+        <div class="marquee__item">Lexus Safety System+ 4.0 <span class="marquee__dot"></span></div>
+        <div class="marquee__item">NACS charging port <span class="marquee__dot"></span></div>
+        <div class="marquee__item">307-mile EPA-estimated range <span class="marquee__dot"></span></div>
+        <div class="marquee__item">Available DIRECT4 AWD <span class="marquee__dot"></span></div>
+        <div class="marquee__item">Lexus Safety System+ 4.0 <span class="marquee__dot"></span></div>
+        <div class="marquee__item">NACS charging port <span class="marquee__dot"></span></div>
+      </div>
+    </div>
+
+    <!-- EDITORIAL INTRO: Minimal Lexus-inspired typography and whitespace. -->
+    <section class="section manifesto">
+      <div class="wrap manifesto__grid">
+        <div class="reveal">
+          <p class="eyebrow">A new expression of the luxury sedan</p>
+          <h2 class="headline">Serene.<br>Intelligent.<br><strong>Electric.</strong></h2>
+          <p class="copy">The eighth-generation ES introduces the first battery-electric models in the nameplate’s history—shaped with quiet confidence, refined around the driver and engineered to make every mile feel effortless.</p>
+        </div>
+        <div class="manifesto__number reveal" data-count="8">08<span>Eighth generation<br>Completely reimagined</span></div>
+      </div>
+    </section>
+
+    <!-- PERFORMANCE SPECS: Current official highlights for ES electric models. -->
+    <section class="section specs" id="performance">
+      <div class="wrap">
+        <div class="specs__header reveal">
+          <div>
+            <p class="eyebrow">Electric performance</p>
+            <h2 class="headline">Power in<br><strong>near silence.</strong></h2>
+          </div>
+          <p class="copy">Choose the front-wheel-drive ES 350e or the dual-motor ES 500e with DIRECT4 all-wheel drive.</p>
+        </div>
+        <div class="specs__rail reveal">
+          <article class="spec">
+            <span class="spec__label">ES 350e range</span>
+            <div><div class="spec__value"><span class="counter" data-target="307">0</span> <small>miles</small></div><p class="spec__note">EPA-estimated total driving range with standard 19-inch wheels.</p></div>
+          </article>
+          <article class="spec">
+            <span class="spec__label">ES 500e output</span>
+            <div><div class="spec__value"><span class="counter" data-target="338">0</span> <small>hp</small></div><p class="spec__note">Combined net output from dual electric motors and DIRECT4 AWD.</p></div>
+          </article>
+          <article class="spec">
+            <span class="spec__label">DC fast charging</span>
+            <div><div class="spec__value">~<span class="counter" data-target="28">0</span> <small>min</small></div><p class="spec__note">Approximate 10–80% charging under ideal conditions at up to 150 kW.</p></div>
+          </article>
+          <article class="spec">
+            <span class="spec__label">Lexus Interface</span>
+            <div><div class="spec__value"><span class="counter" data-target="14">0</span> <small>in.</small></div><p class="spec__note">Latest-generation touchscreen paired with a 12.3-inch driver display.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESIGN STAGE: Full-screen image break with gentle parallax motion. -->
+    <section class="design-stage" aria-label="2026 Lexus ES design">
+      <div class="design-stage__image" id="designImage" aria-hidden="true"></div>
+      <div class="design-stage__veil" aria-hidden="true"></div>
+      <div class="design-stage__content wrap">
+        <div class="design-stage__copy reveal">
+          <p class="eyebrow">Sculpted by electricity</p>
+          <h2 class="headline">A silhouette<br>with <strong>intent.</strong></h2>
+          <p class="copy">A low-drag front profile, dramatic character line and wraparound LED Blade taillamp give the all-electric ES a distinct presence from every angle.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCEPT STUDIO: Interactive, dealership-focused customization module. -->
+    <section class="section studio" id="studio">
+      <div class="wrap">
+        <div class="studio__header reveal">
+          <p class="eyebrow">Dealer design concept studio</p>
+          <h2 class="headline">Make the standard<br><strong>your signature.</strong></h2>
+          <p class="copy">Explore a few visual directions inspired by custom finishes, wheel treatments and accent packages our dealership design team may be able to help coordinate.</p>
+          <div class="concept-notice" role="note">
+            <span class="concept-notice__icon">i</span>
+            <div><strong>Concept visualization only</strong>This interactive section is not an official Lexus configurator and does not represent factory options, guaranteed availability, pricing or warranty coverage. Final feasibility, fitment and pricing require consultation with the dealership design team.</div>
+          </div>
+        </div>
+
+        <div class="studio__grid reveal">
+          <!-- Vehicle visualization panel. The source image is the uploaded concept artwork. -->
+          <div class="viewer" id="viewer">
+            <img class="viewer__image" id="viewerImage" src="lexus-es-concept.jpeg" alt="White 2026 Lexus ES concept with contrasting black accents and white wheels">
+            <div class="viewer__shade" id="viewerShade"></div>
+            <div class="viewer__accent" id="viewerAccent"></div>
+            <div class="viewer__hud">
+              <div class="viewer__badge">Interactive concept preview</div>
+              <div class="viewer__name"><small>Selected direction</small><strong id="buildName">Ultra White / Obsidian</strong></div>
+            </div>
+          </div>
+
+          <!-- Customization control panel. Each control updates the concept preview and summary. -->
+          <aside class="studio__controls" aria-label="Concept customization controls">
+            <div class="control-group">
+              <h3 class="control-title">Exterior direction</h3>
+              <div class="swatches">
+                <button class="swatch is-active" type="button" data-finish="white" aria-label="Ultra White"><span style="background:#f7f7f7"></span></button>
+                <button class="swatch" type="button" data-finish="silver" aria-label="Iridium Silver"><span style="background:#a9aaad"></span></button>
+                <button class="swatch" type="button" data-finish="black" aria-label="Caviar Black"><span style="background:#111"></span></button>
+              </div>
+            </div>
+            <div class="control-group">
+              <h3 class="control-title">Contrast treatment</h3>
+              <div class="option-list">
+                <button class="option is-active" type="button" data-option="roof">Obsidian roof treatment</button>
+                <button class="option is-active" type="button" data-option="accents">Satin black accents</button>
+                <button class="option" type="button" data-option="chrome">Monochrome brightwork</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <h3 class="control-title">Wheel concept</h3>
+              <div class="option-list">
+                <button class="option is-active wheel-option" type="button" data-wheel="white">White multi-spoke</button>
+                <button class="option wheel-option" type="button" data-wheel="graphite">Graphite aero</button>
+                <button class="option wheel-option" type="button" data-wheel="machined">Machined contrast</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <p class="studio__summary" id="buildSummary"><strong>Current concept:</strong> Ultra White body, Obsidian roof treatment, satin black accent package and white multi-spoke wheel finish.</p>
+              <a class="button" style="width:100%; margin-top:18px" href="#contact">Discuss This Concept <span class="button-arrow">→</span></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY STORY: Three equal modules with subtle geometric motion. -->
+    <section class="section tech" id="technology">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Technology in service of calm</p>
+          <h2 class="headline">Every detail,<br><strong>considered.</strong></h2>
+        </div>
+        <div class="tech__grid reveal">
+          <article class="tech-card">
+            <span class="tech-card__number">01 / CHARGING</span>
+            <div><h3>NACS<br>ready.</h3><p>A power-operated charge-port door and included adapter support convenient access to a broad public charging network.</p></div>
+          </article>
+          <article class="tech-card">
+            <span class="tech-card__number">02 / INTERFACE</span>
+            <div><h3>Connected<br>clarity.</h3><p>The latest Lexus Interface introduces EV routing, charge management and an expansive 14-inch touchscreen.</p></div>
+          </article>
+          <article class="tech-card">
+            <span class="tech-card__number">03 / CONFIDENCE</span>
+            <div><h3>Safety<br>evolved.</h3><p>Lexus Safety System+ 4.0 brings the newest generation of active safety and convenience technologies to every ES.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA: Replace placeholder dealership and links before launch. -->
+    <section class="section cta" id="contact">
+      <div class="wrap cta__inner reveal">
+        <p class="eyebrow">Your all-electric ES starts here</p>
+        <h2 class="headline">See the future.<br><strong>Shape your own.</strong></h2>
+        <p class="copy">Connect with our Lexus team for availability, model information and a one-on-one consultation about dealership-coordinated customization concepts.</p>
+        <div class="cta__actions">
+          <a class="button" href="tel:+10000000000">Call Design Team <span class="button-arrow">→</span></a>
+          <a class="button" href="mailto:design@yourdealership.com?subject=2026%20Lexus%20ES%20Design%20Consultation">Email Design Team <span class="button-arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: Required disclaimer language and dealership placeholder. -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">YOUR LEXUS DEALERSHIP</div>
+      <div class="footer__legal">Concept vehicle imagery and customization treatments shown are for illustrative purposes only. This page is an independently created dealership marketing concept and is not an official Lexus vehicle configurator. Lexus, ES, Lexus Safety System and related marks are trademarks of Toyota Motor Corporation. Range, charging and performance estimates can vary with trim, wheel size, conditions and other factors. Confirm current specifications, pricing, availability, warranty implications and installation requirements with your Lexus dealership before purchase or modification.</div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       PAGE INTERACTIONS
+       1. Intro removal
+       2. Sticky navigation treatment
+       3. Scroll reveal observer
+       4. Animated specification counters
+       5. Lightweight parallax
+       6. Concept Studio state and visual updates
+       ============================================================ */
+
+    // ---------- Intro timing: unlock the page after the opening animation. ----------
+    document.body.classList.add('is-loading');
+    window.addEventListener('load', () => {
+      window.setTimeout(() => {
+        document.getElementById('intro').classList.add('is-hidden');
+        document.body.classList.remove('is-loading');
+      }, 1800);
+    });
+
+    // ---------- Add a blurred background to the navigation after scrolling. ----------
+    const nav = document.getElementById('nav');
+    const updateNav = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
+    updateNav();
+    window.addEventListener('scroll', updateNav, { passive: true });
+
+    // ---------- Reveal content once it enters the viewport. ----------
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+
+    // ---------- Animate numeric specifications only once. ----------
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.target || 0);
+        const start = performance.now();
+        const duration = 1300;
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(target * eased);
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: .65 });
+    document.querySelectorAll('.counter').forEach((counter) => counterObserver.observe(counter));
+
+    // ---------- Gentle image parallax; disabled when reduced motion is requested. ----------
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const heroMedia = document.getElementById('heroMedia');
+      const designImage = document.getElementById('designImage');
+      let ticking = false;
+      const updateParallax = () => {
+        const y = window.scrollY;
+        heroMedia.style.transform = `translate3d(0, ${y * .11}px, 0) scale(1.08)`;
+        const designRect = designImage.parentElement.getBoundingClientRect();
+        designImage.style.transform = `translate3d(0, ${designRect.top * -.045}px, 0) scale(1.08)`;
+        ticking = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; }
+      }, { passive: true });
+    }
+
+    // ---------- Concept Studio configuration data and active state. ----------
+    const state = {
+      finish: 'white',
+      roof: true,
+      accents: true,
+      chrome: false,
+      wheel: 'white'
+    };
+
+    const finishNames = {
+      white: 'Ultra White',
+      silver: 'Iridium',
+      black: 'Caviar'
+    };
+    const wheelNames = {
+      white: 'white multi-spoke',
+      graphite: 'graphite aero',
+      machined: 'machined contrast'
+    };
+
+    const viewerImage = document.getElementById('viewerImage');
+    const viewerShade = document.getElementById('viewerShade');
+    const viewerAccent = document.getElementById('viewerAccent');
+    const buildName = document.getElementById('buildName');
+    const buildSummary = document.getElementById('buildSummary');
+
+    // ---------- Translate state into safe CSS effects and text descriptions. ----------
+    function renderBuild() {
+      const filters = {
+        white: 'grayscale(0%) brightness(1) contrast(1)',
+        silver: 'grayscale(88%) brightness(.91) contrast(1.06)',
+        black: 'grayscale(100%) brightness(.49) contrast(1.2)'
+      };
+      viewerImage.style.filter = filters[state.finish];
+      viewerImage.style.transform = state.wheel === 'graphite' ? 'scale(1.035)' : state.wheel === 'machined' ? 'scale(1.018)' : 'scale(1)';
+
+      viewerShade.style.opacity = state.finish === 'black' ? '.38' : state.finish === 'silver' ? '.18' : '0';
+      viewerShade.style.background = state.finish === 'black' ? '#111' : '#9b9b9b';
+      viewerAccent.style.opacity = state.accents ? '.5' : '.08';
+
+      const treatments = [];
+      if (state.roof) treatments.push('Obsidian roof treatment');
+      if (state.accents) treatments.push('satin black accent package');
+      if (state.chrome) treatments.push('monochrome brightwork');
+      const treatmentText = treatments.length ? treatments.join(', ') : 'clean body-color treatment';
+
+      buildName.textContent = `${finishNames[state.finish]} / ${state.roof ? 'Obsidian' : 'Monochrome'}`;
+      buildSummary.innerHTML = `<strong>Current concept:</strong> ${finishNames[state.finish]} body, ${treatmentText} and ${wheelNames[state.wheel]} wheel finish.`;
+    }
+
+    // ---------- Exterior finish swatches. ----------
+    document.querySelectorAll('[data-finish]').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-finish]').forEach((item) => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+        state.finish = button.dataset.finish;
+        renderBuild();
+      });
+    });
+
+    // ---------- Toggleable roof, accent and brightwork treatments. ----------
+    document.querySelectorAll('[data-option]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const key = button.dataset.option;
+        state[key] = !state[key];
+        button.classList.toggle('is-active', state[key]);
+        renderBuild();
+      });
+    });
+
+    // ---------- Wheel selections behave as a single-choice group. ----------
+    document.querySelectorAll('[data-wheel]').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-wheel]').forEach((item) => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+        state.wheel = button.dataset.wheel;
+        renderBuild();
+      });
+    });
+
+    renderBuild();
+  </script>
+</body>
+</html>
